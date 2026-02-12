@@ -1,0 +1,1669 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Meta SEO Essentielles -->
+    <meta name="description" content="Cours Arduino Uno R3 pas à pas : de Tinkercad à la pratique. Apprenez à programmer votre première LED clignotante. Formation REMN MODE 83">
+    <meta name="keywords" content="Arduino Uno R3, Arduino, Tinkercad, LED, programmation Arduino, électronique débutant, tutoriel Arduino">
+    <meta name="author" content="MODE 83 - Formation REMN">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="googlebot" content="index, follow">
+    <meta name="language" content="fr-FR">
+    <meta name="geo.region" content="FR-83">
+    <meta name="geo.placename" content="Draguignan">
+    
+    <!-- Canonical URL (à adapter avec votre URL réelle) -->
+    <link rel="canonical" href="https://www.mode83.fr/cours-arduino-led">
+    
+    <!-- Open Graph (Facebook, LinkedIn) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Arduino Uno R3 : Premiers Pas avec le Clignotement LED">
+    <meta property="og:description" content="Apprenez l'Arduino de zéro avec Tinkercad : cours détaillé, montage interactif et code commenté pour débutants.">
+    <meta property="og:image" content="https://www.mode83.fr/images/og-arduino-led.webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:url" content="https://www.mode83.fr/cours-arduino-led">
+    <meta property="og:site_name" content="MODE 83 - Formation REMN">
+    <meta property="og:locale" content="fr_FR">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Arduino Uno R3 : Cours Complet LED Clignotante">
+    <meta name="twitter:description" content="De Tinkercad à la pratique : apprenez l'Arduino avec un cours interactif complet pour débutants.">
+    <meta name="twitter:image" content="https://www.mode83.fr/images/og-arduino-led.webp">
+    <meta name="twitter:creator" content="@mode83">
+
+    
+    <!-- Theme Color (couleur de la barre d'adresse mobile) -->
+    <meta name="theme-color" content="#00979D">
+    <meta name="msapplication-TileColor" content="#00979D">
+    <meta name="msapplication-navbutton-color" content="#00979D">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+    <!-- DNS Prefetch & Preconnect (Performance) -->
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com">
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    
+    <!-- Preload ressources critiques -->
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" as="style">
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Fira+Code:wght@300;400;500;700&family=Outfit:wght@300;400;500;600;700&display=swap" as="style">
+    <link rel="preload" href="images/favicon.webp" as="image">
+    
+    <!-- Web App Capable -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Arduino Uno R3">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Arduino Uno R3 - MODE 83">
+    
+    <!-- Format Detection -->
+    <meta name="format-detection" content="telephone=no">
+    <meta name="format-detection" content="address=no">
+    
+    <!-- X-UA-Compatible (pour IE) -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    
+    <!-- Referrer Policy -->
+    <meta name="referrer" content="origin-when-cross-origin">
+    
+    <!-- Bootstrap 5.3.0 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Fira+Code:wght@300;400;500;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+    <!-- Bootstrap 5.3.0 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Fira+Code:wght@300;400;500;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="shortcut icon" href="images/favicon.webp" type="image/x-icon">
+
+    <link rel="stylesheet" href="css/styles.css">
+
+    <!-- Titre optimisé -->
+    <title>Arduino Uno R3 : Cours complet LED clignotante | Tinkercad à la pratique | MODE 83</title>
+    
+</head>
+<body class="bg-gradient-animated">
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" role="navigation">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-microchip me-2"></i>ARDUINO 
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#introduction">Introduction</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#historique">Historique</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#tinkercad">Tinkercad</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#composants">Composants</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#montage">Montage</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#code">Code</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#communaute">Communauté</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main role="main">
+
+    <!-- Section -->
+    <section id="hero" class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                  Arduino Uno R3 - CCP 1
+                  <img src="images/favicon.webp" 
+                  alt="Arduino Uno R3 - Premiers Pas avec le Clignotement LED" 
+                  class="hero-arduino-image" loading="lazy"
+                  width="220"
+                  height="220">
+                </h1>
+                <p class="hero-subtitle">De la simulation à la réalité</p>
+                <p class="hero-description">
+                    Bienvenue dans l'univers fascinant de l'Arduino ! <br> Ce cours ultra-détaillé vous accompagnera pas à pas, 
+                    de la simulation sur Tinkercad jusqu'à la réalisation concrète de votre premier projet : 
+                    faire clignoter une LED. <br> Une aventure qui ouvre les portes de l'électronique et de la programmation embarquée.
+                </p>
+                <a href="#introduction" class="btn btn-hero">
+                    <i class="fas fa-rocket me-2"></i>Commencer l'aventure
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Introduction Section -->
+    <section id="introduction" class="fade-in-section">
+        <div class="container">
+            <h2 class="section-title">Pourquoi Arduino ?</h2>
+            <p class="section-subtitle">Une révolution dans le monde du DIY (Do It Yourself) <br> et de l'électronique accessible</p>
+            
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card-custom">
+                        <div style="font-size: 3.5rem; text-align: center; margin-bottom: 1.5rem;">
+                            <i class="fas fa-brain" style="color: var(--neon-cyan);"></i>
+                        </div>
+                        <h3 style="color: var(--arduino-cyan); margin-bottom: 1rem; text-align: center;">Accessible à tous</h3>
+                        <p style="text-align: center; color: #A8DADC; font-size: 1.1rem;">
+                            Conçu pour les débutants comme pour les experts, Arduino démocratise l'électronique 
+                            avec une interface simple et une courbe d'apprentissage progressive.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="card-custom">
+                        <div style="font-size: 3.5rem; text-align: center; margin-bottom: 1.5rem;">
+                            <i class="fas fa-code" style="color: var(--accent-orange);"></i>
+                        </div>
+                        <h3 style="color: var(--arduino-cyan); margin-bottom: 1rem; text-align: center;">Open source</h3>
+                        <p style="text-align: center; color: #A8DADC; font-size: 1.1rem;">
+                            Basé sur des logiciels et matériels open source, Arduino encourage le partage de connaissances 
+                            et l'innovation collaborative à l'échelle mondiale.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="card-custom">
+                        <div style="font-size: 3.5rem; text-align: center; margin-bottom: 1.5rem;">
+                            <i class="fas fa-infinity" style="color: var(--success-green);"></i>
+                        </div>
+                        <h3 style="color: var(--arduino-cyan); margin-bottom: 1rem; text-align: center;">Possibilités infinies</h3>
+                        <p style="text-align: center; color: #A8DADC; font-size: 1.1rem;">
+                            Des robots aux domotiques, des objets connectés aux instruments de musique : 
+                            Arduino transforme vos idées en réalité tangible.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box mt-5">
+                <i class="fas fa-lightbulb"></i>
+                <strong style="color: var(--neon-cyan); font-size: 1.5rem;">Le saviez-vous ?</strong><br>
+                <p style="font-size: 1.2rem;">
+                Arduino a été créé en 2005 en Italie pour permettre aux étudiants en design d'interaction de créer 
+                des prototypes sans avoir de formation approfondie en électronique. <a href="https://www.youtube.com/watch?v=B1SoddnwuKw" target="_blank">Voir comment est configurée une carte Aduino Uno R3</a> 
+                <br> Aujourd'hui, c'est devenu 
+                la plateforme de prototypage électronique la plus populaire au monde avec plus de 30 millions 
+                de cartes vendues !
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Historique Section -->
+    <section id="historique" class="fade-in-section">
+        <div class="container">
+            <h2 class="section-title">L'histoire d'Arduino</h2>
+            <p class="section-subtitle">Une épopée qui a transformé le monde du prototypage électronique</p>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3 style="color: var(--neon-cyan); margin-bottom: 1rem;">Les origines</h3>
+                        <p style="font-size: 1.2rem;">
+                            Tout commence à l'<strong>I</strong>nteraction <strong>D</strong>esign <strong>I</strong>nstitute d'Ivrea, en Italie. <br> Massimo Banzi et 
+                            David Cuartielles, professeurs, constatent que les outils disponibles pour leurs étudiants 
+                            sont trop coûteux et complexes. <br> Ils décident de créer une plateforme accessible, 
+                            inspirée du projet Processing.
+                        </p>
+                    </div>
+                    <div class="timeline-year">2005</div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3 style="color: var(--neon-cyan); margin-bottom: 1rem;">Arduino Uno</h3>
+                        <p style="font-size: 1.2rem;">
+                            Lancement de l'Arduino Uno, basé sur le microcontrôleur ATmega328P. <br> Cette carte devient 
+                            rapidement le standard de facto de la plateforme Arduino grâce à sa simplicité, 
+                            sa robustesse et son excellent rapport qualité-prix <br> (Arduino Uno R3 officiel ~25 €).
+                        </p>
+                    </div>
+                    <div class="timeline-year">2010</div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3 style="color: var(--neon-cyan); margin-bottom: 1rem;">Explosion mondiale</h3>
+                        <p style="font-size: 1.2rem;">
+                            Arduino connaît une croissance exponentielle. <br> Des millions de makers, étudiants, 
+                            artistes et ingénieurs adoptent la plateforme. <br> Le mouvement maker prend de l'ampleur, 
+                            les FabLabs se multiplient, et Arduino devient synonyme de création électronique accessible.
+                        </p>
+                    </div>
+                    <div class="timeline-year">2011-2015</div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3 style="color: var(--neon-cyan); margin-bottom: 1rem;">Arduino Uno R3</h3>
+                        <p style="font-size: 1.2rem;">
+                            Sortie de la révision 3 (R3) de l'Arduino Uno. <br> Cette version apporte des améliorations 
+                            importantes : meilleure compatibilité avec les shields (les connexions), ajout de broches dédiées (SDA/SCL), 
+                            et un reset plus robuste. <br> C'est aujourd'hui la version la plus utilisée.
+                        </p>
+                    </div>
+                    <div class="timeline-year">2011</div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3 style="color: var(--neon-cyan); margin-bottom: 1rem;">Aujourd'hui</h3>
+                        <p style="font-size: 1.2rem;">
+                            Arduino continue d'innover avec de nouvelles cartes (MKR, Nano, Portenta), 
+                            tout en maintenant la compatibilité et la philosophie originale. <br> La communauté compte 
+                            des millions de membres actifs, et Arduino est enseigné dans les écoles du monde entier.
+                        </p>
+                    </div>
+                    <div class="timeline-year">2026</div>
+                </div>
+            </div>
+
+            <div class="row mt-5 g-4">
+                <div class="col-md-6">
+                    <div class="card-custom">
+                        <h4 style="color: var(--arduino-cyan); margin-bottom: 1.5rem; font-size: 1.9rem;">
+                            <i class="fas fa-users me-2"></i>Les fondateurs
+                        </h4>
+                        <ul style="color: #A8DADC; line-height: 2; font-size: 1.2rem;">
+                            <li><strong>Massimo Banzi</strong> - Co-fondateur et visionnaire</li>
+                            <li><strong>David Cuartielles</strong> - Co-fondateur et architecte hardware</li>
+                            <li><strong>Tom Igoe</strong> - Contributeur majeur à la pédagogie</li>
+                            <li><strong>Gianluca Martino</strong> - Expert en fabrication</li>
+                            <li><strong>David Mellis</strong> - Développeur du langage et de l'IDE</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card-custom">
+                        <h4 style="color: var(--arduino-cyan); margin-bottom: 1.5rem; font-size: 1.9rem;">
+                            <i class="fas fa-trophy me-2"></i>Réalisations majeures
+                        </h4>
+                        <ul style="color: #A8DADC; line-height: 2; font-size: 1.2rem;">
+                            <li>Plus de <strong>30 millions</strong> de cartes officielles vendues</li>
+                            <li>Utilisé dans plus de <strong>100 pays</strong></li>
+                            <li>Rôle du Médiateur Numérique <strong>
+                                <a href="doc/mediateur-arduino-premium.pdf"
+                                target="_blank"
+                                rel="noopener"
+                                aria-label="Ouvrir le PDF Médiateur Arduino dans un nouvel onglet">
+                                Voir ici
+                                </a></strong>
+                            </li>
+                            <li>
+                                Des milliers de <strong>bibliothèques :
+                                    <a href="https://docs.arduino.cc/libraries/"
+                                        target="_blank"
+                                        rel="noopener"
+                                        aria-label="Ouvrir le PDF Médiateur Arduino dans un nouvel onglet">
+                                        Voir ici
+                                    </a>
+                                </strong> 
+                                
+                            </li>
+
+                            <li>Enseigné dans des <strong>milliers d'écoles</strong> et universités</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="warning-box mt-4">
+                <i class="fas fa-book-open" style="font-size: 1.5rem;"></i> &nbsp;
+                <strong style="color: var(--accent-orange); font-size: 1.5rem;">Anecdote :</strong> 
+                <p style="font-size: 1.3rem; padding: 30px 20px; margin-top: -1.3rem;">
+                Le nom "Arduino" vient du bar "Bar di Re Arduino" à Ivrea, où les fondateurs avaient l'habitude 
+                de se réunir. <br> Le bar lui-même était nommé d'après Arduino d'Ivrée, qui fut roi d'Italie de 1002 à 1014.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tinkercad Section -->
+    <section id="tinkercad" class="fade-in-section">
+        <div class="container">
+            <h2 class="section-title">Tinkercad : Votre laboratoire virtuel</h2>
+            <p class="section-subtitle">Simulez vos circuits avant de passer à la pratique</p>
+
+            <div class="row g-4 mb-5">
+                <div class="col-md-6">
+                    <div class="card-custom">
+                        <h3 style="color: var(--neon-cyan); margin-bottom: 1.5rem;">
+                            <i class="fas fa-laptop-code me-2"></i>Qu'est-ce que Tinkercad ?
+                        </h3>
+                        <p style="color: #A8DADC; line-height: 1.8; font-size: 1.3rem;">
+                            <strong>Tinkercad</strong> est un simulateur en ligne gratuit développé par Autodesk. <br> 
+                            Il permet de concevoir, simuler et tester des circuits électroniques avec Arduino 
+                            sans avoir besoin de matériel physique. <br> C'est l'outil idéal pour :
+                        </p>
+                        <ul style="color: #A8DADC; margin-top: 1rem; line-height: 2; font-size: 1.3rem;">
+                            <li>Apprendre les bases de l'électronique en toute sécurité</li>
+                            <li>Tester vos montages avant de les réaliser</li>
+                            <li>Déboguer votre code dans un environnement contrôlé</li>
+                            <li>Prototyper rapidement sans risquer d'endommager des composants</li>
+                            <li>Partager vos projets avec la communauté</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card-custom">
+                        <h3 style="color: var(--neon-cyan); margin-bottom: 1.5rem;">
+                            <i class="fas fa-rocket me-2"></i>Premiers pas
+                        </h3>
+                        <div style="background: rgba(0, 18, 25, 0.6); padding: 20px; border-radius: 10px; border-left: 4px solid var(--success-green);">
+                            <p style="color: #A8DADC; margin-bottom: 1.5rem; font-size: 1.3rem;"><strong>Étape 1 :</strong> <br> Rendez-vous sur 
+                                <a href="https://www.tinkercad.com" target="_blank" style="color: var(--neon-cyan); text-decoration: none;">www.tinkercad.com</a>
+                            </p>
+                            <p style="color: #A8DADC; margin-bottom: 1.5rem; font-size: 1.3rem;"><strong>Étape 2 :</strong> <br> Créez un compte gratuit 
+                                (ou connectez-vous avec Google/Facebook)
+                            </p>
+                            <p style="color: #A8DADC; margin-bottom: 1.5rem; font-size: 1.3rem;"><strong>Étape 3 :</strong> <br> Cliquez sur "Circuits"
+                                puis "Créer un nouveau circuit"
+                            </p>
+                            <p style="color: #A8DADC; margin-bottom: 1.5rem; font-size: 1.3rem;"><strong>Étape 4 :</strong> <br> Glissez-déposez les 
+                                composants depuis la bibliothèque
+                            </p>
+                            <p style="color: #A8DADC; font-size: 1.3rem;"><strong>Étape 5 :</strong> <br> Connectez les composants et programmez 
+                                votre Arduino virtuel
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-custom">
+                <h3 style="color: var(--neon-cyan); margin-bottom: 2rem; text-align: center; font-size: 2rem;">
+                    <i class="fas fa-puzzle-piece me-2"></i>Interface de Tinkercad
+                </h3>
+                
+                <div class="row g-4">
+                    <div class="col-md-3 text-center">
+                        <div style="font-size: 3rem; color: var(--arduino-cyan); margin-bottom: 1rem;">
+                            <i class="fas fa-th"></i>
+                        </div>
+                        <h4 style="color: var(--neon-cyan); font-size: 1.6rem;">Bibliothèque</h4>
+                        <p style="color: #A8DADC; font-size: 1.2rem;">
+                            Tous les composants disponibles : Arduino, résistances, LEDs, capteurs, etc.
+                        </p>
+                    </div>
+
+                    <div class="col-md-3 text-center">
+                        <div style="font-size: 3rem; color: var(--accent-orange); margin-bottom: 1rem;">
+                            <i class="fas fa-project-diagram"></i>
+                        </div>
+                        <h4 style="color: var(--neon-cyan); font-size: 1.6rem;">Zone de travail</h4>
+                        <p style="color: #A8DADC; font-size: 1.2rem;">
+                            L'espace où vous assemblez votre circuit en glissant-déposant les composants.
+                        </p>
+                    </div>
+
+                    <div class="col-md-3 text-center">
+                        <div style="font-size: 3rem; color: var(--success-green); margin-bottom: 1rem;">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h4 style="color: var(--neon-cyan); font-size: 1.6rem;">Éditeur de code</h4>
+                        <p style="color: #A8DADC; font-size: 1.2rem;">
+                            Programmez votre Arduino avec du code ou des blocs visuels (Blocks/Text).
+                        </p>
+                    </div>
+
+                    <div class="col-md-3 text-center">
+                        <div style="font-size: 3rem; color: var(--neon-pink); margin-bottom: 1rem;">
+                            <i class="fas fa-play-circle"></i>
+                        </div>
+                        <h4 style="color: var(--neon-cyan); font-size: 1.6rem;">Simulation</h4>
+                        <p style="color: #A8DADC; font-size: 1.2rem;">
+                            Lancez la simulation pour voir votre circuit en action en temps réel.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="success-box mt-4">
+                <i class="fas fa-star" style="font-size: 1.6rem;"></i>
+                <strong style="color: var(--success-green); font-size: 1.6rem;">Avantage pédagogique :</strong><br>
+                <p style="font-size: 1.3rem; padding: 30px 20px;">
+                Tinkercad permet de visualiser le flux d'électrons, de mesurer les tensions et courants, 
+                et même de voir votre code s'exécuter ligne par ligne. <br> C'est un outil d'apprentissage 
+                exceptionnel qui transforme les concepts abstraits en expériences visuelles concrètes !
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Composants Section -->
+    <section id="composants" class="fade-in-section">
+        <div class="container">
+            <h2 class="section-title">Les composants essentiels</h2>
+            <p class="section-subtitle">Découvrez les éléments qui composent votre premier circuit</p>
+
+            <div class="row g-4 mb-5">
+                <div class="col-md-4">
+                    <div class="card-custom">
+                        <div style="text-align: center; font-size: 4rem; color: var(--arduino-cyan); margin-bottom: 1.5rem;">
+                            <i class="fas fa-microchip"></i>
+                        </div>
+                        <h3 style="color: var(--neon-cyan); text-align: center; margin-bottom: 1.5rem;">Arduino Uno R3</h3>
+                        <p style="color: #A8DADC; margin-bottom: 1.5rem; font-size: 1.4rem;">
+                            Le cerveau de votre projet. <br> Cette carte de développement contient :
+                        </p>
+                        <ul style="color: #A8DADC; line-height: 1.8; font-size: 1.2rem;">
+                            <li><strong>Microcontrôleur :</strong> ATmega328P (8-bit, 16 MHz)</li>
+                            <li><strong>Mémoire Flash :</strong> 32 KB (dont 0.5 KB pour le bootloader)</li>
+                            <li><strong>SRAM :</strong> 2 KB (mémoire volatile)</li>
+                            <li><strong>EEPROM :</strong> 1 KB (mémoire persistante)</li>
+                            <li><strong>Broches numériques :</strong> 14 
+                                (dont 6 <abbr title="Pulse Width Modulation - Permet de simuler des tensions variables pour varier l'intensité d'une LED ou la vitesse d'un moteur.Les broches PWM permettent de simuler des signaux analogiques (tension variable) alors que l'Arduino ne peut normalement produire que du digital (0V ou 5V).
+                                Principe de fonctionnement :
+                                Au lieu d'être constamment à 5V ou 0V, la broche PWM clignote très rapidement entre ces deux états pour créer une tension moyenne.">PWM</abbr>)
+                            </li>
+                            <li><strong>Broches analogiques :</strong> 6 (A0 à A5)</li>
+                            <li><strong>Tension :</strong> 5V de fonctionnement</li>
+                            <li><strong>Port USB :</strong> Pour programmation et alimentation</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card-custom">
+                        <div style="text-align: center; font-size: 4rem; color: var(--neon-pink); margin-bottom: 1.5rem;">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h3 style="color: var(--neon-cyan); text-align: center; margin-bottom: 1.5rem;">LED (5mm)</h3>
+                        <p style="color: #A8DADC; margin-bottom: 1.5rem; font-size: 1.4rem;">
+                            Light Emitting Diode - une diode qui émet de la lumière lorsqu'elle est traversée par un courant.
+                        </p>
+                        <ul style="color: #A8DADC; line-height: 1.8; font-size: 1.2rem;">
+                            <li><strong>Tension nominale :</strong> ~2V (rouge) à ~3.5V (bleu/blanc)</li>
+                            <li><strong>Courant nominal :</strong> 20 mA (maximum sécurisé)</li>
+                            <li><strong>Polarité :</strong> Anode (+) et Cathode (-)</li>
+                            <li><strong>Reconnaissance :</strong> Patte longue = Anode (+)</li>
+                            <li><strong>Couleurs disponibles :</strong> Rouge, vert, bleu, jaune, blanc, RGB</li>
+                            <li><strong>Durée de vie :</strong> ~50 000 heures</li>
+                        </ul>
+                        <div class="warning-box mt-3" style="font-size: 1.2rem;">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <strong>Important :</strong> Toujours utiliser une résistance en série avec une LED pour limiter le courant !
+                            
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card-custom">
+                        <div style="text-align: center; font-size: 4rem; color: var(--accent-orange); margin-bottom: 1.5rem;">
+                            <i class="fas fa-grip-lines"></i>
+                        </div>
+                        <h3 style="color: var(--neon-cyan); text-align: center; margin-bottom: 1.5rem;">Résistance (220Ω)</h3>
+                        <p style="color: #A8DADC; margin-bottom: 1.5rem; font-size: 1.4rem;">
+                            Un composant passif qui limite le courant électrique selon la loi d'Ohm : U = R × I
+                        </p>
+                        <ul style="color: #A8DADC; line-height: 1.8; font-size: 1.2rem;">
+                            <li><strong>Valeur :</strong> 220 Ohms (Ω)</li>
+                            <li><strong>Code couleur :</strong> Rouge-Rouge-Marron-Or</li>
+                            <li><strong>Tolérance :</strong> ±5% (bande dorée)</li>
+                            <li><strong>Puissance :</strong> 1/4 W (0.25 W)</li>
+                            <li><strong>Rôle :</strong> Protège la LED d'un courant excessif</li>
+                        </ul>
+                        <div class="info-box mt-3" style="font-size: 1.1rem;">
+                            <i class="fas fa-calculator"></i>
+                            <strong>Calcul :</strong> Pour une LED rouge (2V) alimentée en 5V :<br>
+                            R = (5V - 2V) / 0.020A = 150Ω<br>
+                            On utilise 220Ω (valeur standard la plus proche supérieure)
+                            <strong>
+                                <a href="doc/fiche-loi-ohm-resistance-led-arduino.pdf"
+                                target="_blank"
+                                rel="noopener"
+                                aria-label="Ouvrir le PDF Médiateur Arduino dans un nouvel onglet">
+                                Voir le calcul détaillé ici
+                                </a>
+                            </strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-custom">
+                <h3 style="color: var(--neon-cyan); margin-bottom: 2rem;">
+                    <i class="fas fa-plug me-2"></i>Autres composants utiles
+                </h3>
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div style="background: rgba(0, 18, 25, 0.6); padding: 20px; border-radius: 10px; border-left: 4px solid var(--arduino-cyan);">
+                            <h4 style="color: var(--arduino-cyan); margin-bottom: 1rem;">
+                                <i class="fas fa-bread-slice me-2"></i>Breadboard (Plaque d'essai)
+                            </h4>
+                            <p style="color: #A8DADC;  font-size: 1.2rem;">
+                                Une plaque de prototypage sans soudure permettant de connecter facilement les composants. <br> 
+                                Les trous sont connectés par rangées horizontales (rails d'alimentation) et verticales 
+                                (lignes de connexion).
+                                <strong>
+                                <a href="images/breadbord.jpg"
+                                target="_blank"
+                                rel="noopener"
+                                aria-label="Ouvrir le PDF Médiateur Arduino dans un nouvel onglet">
+                                Voir en détail ici
+                                </a>
+                            </strong>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div style="background: rgba(0, 18, 25, 0.6); padding: 20px; border-radius: 10px; border-left: 4px solid var(--success-green);">
+                            <h4 style="color: var(--success-green); margin-bottom: 1rem;">
+                                <i class="fas fa-link me-2"></i>Fils de connexion (Jumpers)
+                            </h4>
+                            <p style="color: #A8DADC; font-size: 1.2rem;">
+                                Des câbles pour relier les composants entre eux. Ils existent en trois types : 
+                                mâle-mâle (M-M), mâle-femelle (M-F) et femelle-femelle (F-F). <br> Pour notre projet, 
+                                nous utiliserons des M-M.
+                                <strong>
+                                <a href="images/jumpers.jpg"
+                                target="_blank"
+                                rel="noopener"
+                                aria-label="Ouvrir le PDF Médiateur Arduino dans un nouvel onglet">
+                                Voir en détail ici
+                                </a>
+                            </strong>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box mt-4">
+                <i class="fas fa-shopping-cart"></i>
+                <strong style="color: var(--neon-cyan); font-size: 1.5rem;">Kit de démarrage recommandé :</strong><br>
+                <p style="font-size: 1.2rem;">
+                Pour bien débuter, nous recommandons un kit Arduino Starter Kit officiel qui contient tous ces composants 
+                plus de nombreux autres (capteurs, servomoteurs, écran LCD, etc.). <br> Budget : environ 60-80€. <br>
+                Vous pouvez aussi acheter les composants séparément pour environ 30€.
+                <strong>
+                    <a href="images/kit.jpg"
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="Ouvrir le PDF Médiateur Arduino dans un nouvel onglet">
+                        Voir en détail ici
+                    </a>
+                </strong>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Montage Section with Drag & Drop -->
+    <section id="montage" class="fade-in-section">
+        <div class="container">
+            <h2 class="section-title">Montage du circuit LED</h2>
+            <p class="section-subtitle">Assemblez votre circuit étape par étape de manière interactive</p>
+
+            <div class="card-custom mb-5">
+    <h3 style="color: var(--neon-cyan); margin-bottom: 2rem;">
+        <i class="fas fa-info-circle me-2"></i>Schéma du circuit
+    </h3>
+    <p style="color: #A8DADC; margin-bottom: 2rem; line-height: 1.8; font-size: 1.3rem;">
+        Notre objectif est de créer un circuit simple où l'Arduino contrôle une LED. <br> 
+        Voici le principe : la broche numérique 13 de l'Arduino envoie un signal HIGH (5V) ou LOW (0V) 
+        qui traverse une résistance de 220Ω pour limiter le courant, puis alimente la LED. <br>
+        Le circuit se ferme en retournant à la masse (GND) de l'Arduino.
+    </p>
+
+    <!-- Chemin du Courant -->
+    <div style="background: rgba(0, 18, 25, 0.8); padding: 30px; border-radius: 15px; border: 2px solid var(--arduino-cyan);">
+        <h4 style="color: var(--neon-cyan); margin-bottom: 1.5rem; text-align: center;">Chemin du courant</h4>
+        <div style="display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 20px 0;">
+            <div style="background: linear-gradient(135deg, #8B9DA8 0%, #6A7C87 100%); color: white; padding: 15px 25px; border-radius: 10px; font-weight: 600; font-size: 1.2rem; border: 2px solid var(--neon-cyan); box-shadow: 0 0 10px rgba(0, 151, 157, 0.3);">
+                Arduino Pin 13
+            </div>
+            <div style="color: var(--neon-cyan); font-size: 2rem;">→</div>
+            <div style="background: linear-gradient(135deg, #8B9DA8 0%, #6A7C87 100%); color: white; padding: 15px 25px; border-radius: 10px; font-weight: 600; font-size: 1.2rem; border: 2px solid var(--neon-cyan); box-shadow: 0 0 10px rgba(0, 151, 157, 0.3);">
+                Résistance 220Ω
+            </div>
+            <div style="color: var(--neon-cyan); font-size: 2rem;">→</div>
+            <div style="background: linear-gradient(135deg, #8B9DA8 0%, #6A7C87 100%); color: white; padding: 15px 25px; border-radius: 10px; font-weight: 600; font-size: 1.2rem; border: 2px solid var(--neon-cyan); box-shadow: 0 0 10px rgba(0, 151, 157, 0.3);">
+                LED (Anode +)
+            </div>
+            <div style="color: var(--neon-cyan); font-size: 2rem;">→</div>
+            <div style="background: linear-gradient(135deg, #8B9DA8 0%, #6A7C87 100%); color: white; padding: 15px 25px; border-radius: 10px; font-weight: 600; font-size: 1.2rem; border: 2px solid var(--neon-cyan); box-shadow: 0 0 10px rgba(0, 151, 157, 0.3);">
+                LED (Cathode -)
+            </div>
+            <div style="color: var(--neon-cyan); font-size: 2rem;">→</div>
+            <div style="background: linear-gradient(135deg, #8B9DA8 0%, #6A7C87 100%); color: white; padding: 15px 25px; border-radius: 10px; font-weight: 600; font-size: 1.2rem; border: 2px solid var(--neon-cyan); box-shadow: 0 0 10px rgba(0, 151, 157, 0.3);">
+                Arduino GND
+            </div>
+        </div>
+    </div>
+
+    <!-- Schéma Visuel du Circuit -->
+    <div style="margin-top: 3rem;">
+        <h4 style="color: var(--neon-cyan); margin-bottom: 1.5rem; text-align: center;">
+            <i class="fas fa-diagram-project me-2"></i>Schéma visuel sur Tinkercad
+        </h4>
+        
+        <div style="background: rgba(0, 18, 25, 0.6); padding: 30px; border-radius: 15px; border: 2px solid var(--arduino-cyan); box-shadow: 0 10px 40px rgba(0, 240, 255, 0.2);">
+            <!-- Image du schéma -->
+            <div style="text-align: center; position: relative;">
+                <img src="images/faire-clignoter-une-LED-2026.png" 
+                     alt="Schéma de câblage Arduino Uno R3 avec LED sur Tinkercad" 
+                     style="max-width: 100%; 
+                            height: auto; 
+                            border-radius: 10px; 
+                            border: 3px solid var(--neon-cyan);
+                            box-shadow: 0 15px 50px rgba(0, 240, 255, 0.4), 0 0 30px rgba(0, 240, 255, 0.3);
+                            transition: all 0.3s ease;
+                            cursor: zoom-in;"
+                     onclick="this.requestFullscreen()"
+                     loading="lazy">
+            </div>
+
+            <!-- Légende du schéma -->
+            <div style="margin-top: 2rem; padding: 20px; background: rgba(0, 151, 157, 0.1); border-radius: 10px; border-left: 4px solid var(--arduino-cyan);">
+                <h5 style="color: var(--neon-cyan); margin-bottom: 1rem; font-size: 1.6rem;">
+                    <i class="fas fa-map-signs me-2"></i>Légende des connexions
+                </h5>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div style="display: flex; align-items: center; margin-bottom: 10px;">
+                            <div style="width: 30px; height: 4px; background: #00A8CC; margin-right: 15px; border-radius: 2px; box-shadow: 0 0 10px #00A8CC;"></div>
+                            <span style="color: #E8F4F8; font-weight: 500; font-size: 1.3rem;">
+                                <strong style="color: var(--neon-cyan);">Fil bleu :</strong> Arduino Pin 13 → Résistance
+                            </span>
+                        </div>
+                        <div style="display: flex; align-items: center; margin-bottom: 10px;">
+                            <div style="width: 30px; height: 4px; background: #00CC44; margin-right: 15px; border-radius: 2px; box-shadow: 0 0 10px #00CC44;"></div>
+                            <span style="color: #E8F4F8; font-weight: 500; font-size: 1.3rem;">
+                                <strong style="color: var(--success-green);">Fil vert :</strong> LED (Cathode -) → Arduino GND
+                            </span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div style="display: flex; align-items: center; margin-bottom: 10px;">
+                            <div style="width: 30px; height: 10px; background: linear-gradient(90deg, #D4A574, #8B7355); margin-right: 15px; border-radius: 2px; border: 1px solid #666;"></div>
+                            <span style="color: #E8F4F8; font-weight: 500; font-size: 1.3rem;">
+                                <strong style="color: var(--accent-orange);">Résistance 220Ω :</strong> Limite le courant
+                            </span>
+                        </div>
+                        <div style="display: flex; align-items: center; margin-bottom: 10px;">
+                            <div style="width: 30px; height: 15px; background: radial-gradient(circle, #FF3333, #CC0000); margin-right: 15px; border-radius: 50%; box-shadow: 0 0 8px #FF0000;"></div>
+                            <span style="color: #E8F4F8; font-weight: 500; font-size: 1.3rem;">
+                                <strong style="color: var(--neon-pink);">LED rouge :</strong> Anode (+) et Cathode (-)
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Points clés du câblage -->
+            <div style="margin-top: 2rem;">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <div style="background: rgba(0, 151, 157, 0.1); padding: 20px; border-radius: 10px; border-left: 4px solid var(--arduino-cyan); height: 100%;">
+                            <div style="font-size: 2rem; color: var(--arduino-cyan); margin-bottom: 10px; text-align: center;">
+                                <i class="fas fa-plug"></i>
+                            </div>
+                            <h6 style="color: var(--neon-cyan); text-align: center; margin-bottom: 10px; font-size: 1.3rem;">Pin 13</h6>
+                            <p style="color: #A8DADC; font-size: 0.9rem; text-align: center; margin: 0; font-size: 1.3rem;">
+                                Broche numérique programmable qui contrôle la LED
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div style="background: rgba(255, 107, 53, 0.1); padding: 20px; border-radius: 10px; border-left: 4px solid var(--accent-orange); height: 100%;">
+                            <div style="font-size: 2rem; color: var(--accent-orange); margin-bottom: 10px; text-align: center;">
+                                <i class="fas fa-grip-lines"></i>
+                            </div>
+                            <h6 style="color: var(--accent-orange); text-align: center; margin-bottom: 10px; font-size: 1.3rem;">Résistance</h6>
+                            <p style="color: #A8DADC; font-size: 0.9rem; text-align: center; margin: 0; font-size: 1.3rem;">
+                                Protection essentielle pour limiter le courant à ~15mA
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div style="background: rgba(6, 214, 160, 0.1); padding: 20px; border-radius: 10px; border-left: 4px solid var(--success-green); height: 100%;">
+                            <div style="font-size: 2rem; color: var(--success-green); margin-bottom: 10px; text-align: center;">
+                                <i class="fas fa-minus-circle"></i>
+                            </div>
+                            <h6 style="color: var(--success-green); text-align: center; margin-bottom: 10px; font-size: 1.3rem;">GND (Masse)</h6>
+                            <p style="color: #A8DADC; font-size: 1.3rem; text-align: center; margin: 0;">
+                                Ferme le circuit électrique (0V)
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Astuce Tinkercad -->
+            <div class="success-box mt-4">
+                <i class="fas fa-lightbulb" style="font-size: 1.5rem;"></i>
+                <strong style="color: var(--success-green); font-size: 1.5rem;">Astuce Tinkercad :</strong><br>
+                <p style="font-size: 1.3rem; padding: 20px;">
+                Cliquez sur l'image pour l'agrandir en plein écran. <br> Sur Tinkercad, vous pouvez cliquer 
+                sur "Démarrer la simulation" pour voir la LED clignoter virtuellement avant de réaliser 
+                le montage physique. <br> Vous pouvez aussi modifier les valeurs dans le code directement 
+                dans le simulateur !
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+            <!-- Interactive Circuit Builder -->
+            <div class="circuit-builder">
+                <h3 style="color: var(--neon-cyan); text-align: center; margin-bottom: 2rem; font-size: 1.5rem;">
+                    <i class="fas fa-hand-pointer me-2"></i>Atelier interactif : Construisez votre circuit
+                </h3>
+                
+                <div class="components-palette">
+                    <div class="component-item" draggable="true" data-component="arduino">
+                        <span class="component-icon">🔷</span>
+                        <div class="component-name" style="font-size: 1.3rem;">Arduino Uno R3</div>
+                    </div>
+                    
+                    <div class="component-item" draggable="true" data-component="led">
+                        <span class="component-icon">💡</span>
+                        <div class="component-name" style="font-size: 1.3rem;">LED rouge</div>
+                    </div>
+                    
+                    <div class="component-item" draggable="true" data-component="resistor">
+                        <span class="component-icon">📊</span>
+                        <div class="component-name" style="font-size: 1.3rem;">Résistance 220Ω</div>
+                    </div>
+                    
+                    <div class="component-item" draggable="true" data-component="breadboard">
+                        <span class="component-icon">⬜</span>
+                        <div class="component-name" style="font-size: 1.3rem;">Breadboard</div>
+                    </div>
+                    
+                    <div class="component-item" draggable="true" data-component="wire">
+                        <span class="component-icon">➰</span>
+                        <div class="component-name" style="font-size: 1.3rem;">Fil de connexion</div>
+                    </div>
+                </div>
+
+                <div class="drop-zone" id="dropZone">
+                    <div class="drop-placeholder">
+                        <i class="fas fa-hand-point-up" style="font-size: 3rem; display: block; margin-bottom: 1rem;"></i>
+                        Glissez et déposez les composants ici pour construire votre circuit
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 30px;">
+                    <button class="btn-simulate" id="resetCircuit" style="font-size: 1.3rem;">
+                        <i class="fas fa-redo me-2"></i>Recommencer
+                    </button>
+                    <button class="btn-simulate" id="validateCircuit" style="background: linear-gradient(135deg, var(--neon-pink) 0%, var(--accent-orange) 100%); font-size: 1.3rem; margin-left: 20px;">
+                        <i class="fas fa-check-circle me-2"></i>Valider le montage
+                    </button>
+                </div>
+
+                <div id="validationMessage" style="margin-top: 20px; text-align: center; font-size: 1.1rem; font-weight: 600;"></div>
+            </div>
+
+            <!-- Step by Step Guide -->
+            <div class="card-custom mt-5">
+                <h3 style="color: var(--neon-cyan); margin-bottom: 2rem;">
+                    <i class="fas fa-list-ol me-2"></i>Instructions de montage détaillées
+                </h3>
+
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div style="background: rgba(0, 151, 157, 0.1); padding: 25px; border-radius: 10px; border-left: 5px solid var(--arduino-cyan); height: 100%;">
+                            <h4 style="color: var(--neon-cyan); margin-bottom: 1rem;">
+                                <span style="background: var(--arduino-cyan); color: white; padding: 5px 15px; border-radius: 50%; margin-right: 10px;">1</span>
+                                Préparez l'Arduino
+                            </h4>
+                            <p style="color: #A8DADC; font-size: 1.3rem;">
+                                Placez votre Arduino Uno R3 sur la breadboard ou sur votre plan de travail. <br> 
+                                Assurez-vous qu'il soit déconnecté de toute source d'alimentation pour des raisons de sécurité.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div style="background: rgba(0, 151, 157, 0.1); padding: 25px; border-radius: 10px; border-left: 5px solid var(--arduino-cyan); height: 100%;">
+                            <h4 style="color: var(--neon-cyan); margin-bottom: 1rem;">
+                                <span style="background: var(--arduino-cyan); color: white; padding: 5px 15px; border-radius: 50%; margin-right: 10px;">2</span>
+                                Identifiez la LED
+                            </h4>
+                            <p style="color: #A8DADC; font-size: 1.3rem;">
+                                Examinez votre LED : la patte longue est l'anode (+), la patte courte est la cathode (-). <br>
+                                Vous pouvez aussi regarder à l'intérieur : le petit élément métallique côté cathode est plus grand.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div style="background: rgba(0, 151, 157, 0.1); padding: 25px; border-radius: 10px; border-left: 5px solid var(--success-green); height: 100%;">
+                            <h4 style="color: var(--success-green); margin-bottom: 1rem;">
+                                <span style="background: var(--success-green); color: white; padding: 5px 15px; border-radius: 50%; margin-right: 10px;">3</span>
+                                Insérez la résistance
+                            </h4>
+                            <p style="color: #A8DADC; font-size: 1.3rem;">
+                                Connectez une extrémité de la résistance 220Ω à la broche 13 de l'Arduino. <br> 
+                                La résistance n'a pas de polarité, vous pouvez la mettre dans n'importe quel sens.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div style="background: rgba(0, 151, 157, 0.1); padding: 25px; border-radius: 10px; border-left: 5px solid var(--success-green); height: 100%;">
+                            <h4 style="color: var(--success-green); margin-bottom: 1rem;">
+                                <span style="background: var(--success-green); color: white; padding: 5px 15px; border-radius: 50%; margin-right: 10px;">4</span>
+                                Connectez la LED
+                            </h4>
+                            <p style="color: #A8DADC; font-size: 1.3rem;">
+                                Reliez l'autre extrémité de la résistance à l'anode (+, patte longue) de la LED. <br> 
+                                Connectez ensuite la cathode (-, patte courte) de la LED à une broche GND de l'Arduino.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-12">
+                        <div style="background: rgba(255, 107, 53, 0.1); padding: 25px; border-radius: 10px; border-left: 5px solid var(--accent-orange);">
+                            <h4 style="color: var(--accent-orange); margin-bottom: 1rem;">
+                                <span style="background: var(--accent-orange); color: white; padding: 5px 15px; border-radius: 50%; margin-right: 10px;">5</span>
+                                Vérification finale
+                            </h4>
+                            <p style="color: #A8DADC; margin-bottom: 1rem; font-size: 1.3rem;">
+                                Avant de brancher l'Arduino, vérifiez scrupuleusement votre montage :
+                            </p>
+                            <ul style="color: #A8DADC; line-height: 2; font-size: 1.3rem;">
+                                <li>✓ La résistance est bien entre la broche 13 et l'anode de la LED</li>
+                                <li>✓ La LED est dans le bon sens (anode vers résistance, cathode vers GND)</li>
+                                <li>✓ Aucun court-circuit apparent</li>
+                                <li>✓ Tous les fils sont bien insérés</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="warning-box mt-4">
+                <i class="fas fa-exclamation-triangle" style="font-size: 1.5rem;"></i>
+                <strong style="color: var(--accent-orange); font-size: 1.5rem;"> Attention !</strong><br>
+                <p style="font-size: 1.3rem; padding: 20px;">
+                Ne branchez JAMAIS une LED directement sur l'Arduino sans résistance ! <br> Le courant serait trop important 
+                et pourrait endommager à la fois la LED et la broche de l'Arduino. <br> La résistance est indispensable 
+                pour limiter le courant à environ 15-20 mA, ce qui est sûr pour la LED et pour l'Arduino.
+                </p>
+            </div>
+
+            <div class="success-box mt-4">
+                <i class="fas fa-graduation-cap" style="font-size: 1.5rem;"></i>
+                <strong style="color: var(--success-green); font-size: 1.5rem;">Concept clé : La Loi d'Ohm</strong><br>
+                <p style="font-size: 1.3rem; padding: 20px;">
+                La résistance fonctionne selon la loi d'Ohm : U = R × I<br>
+                - U (Voltage) : Tension en Volts (V)<br>
+                - R (Resistance) : Résistance en Ohms (Ω)<br>
+                - I (Intensity) : Intensité du courant en Ampères (A)<br><br>
+                Avec une alimentation de 5V, une LED qui consomme ~2V et une résistance de 220Ω :<br>
+                I = (5V - 2V) / 220Ω = 0.0136 A = 13.6 mA ✓ (Sûr pour la LED !)
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Code Section -->
+    <section id="code" class="fade-in-section">
+        <div class="container">
+            <h2 class="section-title">Programmation Arduino</h2>
+            <p class="section-subtitle">Donnons vie à notre LED avec du code !</p>
+
+            <div class="card-custom mb-5">
+                <h3 style="color: var(--neon-cyan); margin-bottom: 2rem;">
+                    <i class="fas fa-laptop-code me-2"></i>Structure d'un programme Arduino
+                </h3>
+                <p style="color: #A8DADC; margin-bottom: 2rem; line-height: 1.8; font-size: 1.3rem;">
+                    Un programme Arduino (appelé "sketch") est composé de deux fonctions principales obligatoires :
+                </p>
+
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div style="background: rgba(0, 151, 157, 0.1); padding: 25px; border-radius: 10px; border-left: 5px solid var(--arduino-cyan);">
+                            <h4 style="color: var(--neon-cyan); margin-bottom: 1rem;">
+                                <i class="fas fa-play me-2"></i>setup()
+                            </h4>
+                            <p style="color: #A8DADC; font-size: 1.3rem;">
+                                Cette fonction s'exécute <strong>une seule fois</strong> au démarrage de l'Arduino. <br>
+                                Elle sert à initialiser les broches, configurer les paramètres et préparer l'environnement.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div style="background: rgba(6, 214, 160, 0.1); padding: 25px; border-radius: 10px; border-left: 5px solid var(--success-green);">
+                            <h4 style="color: var(--success-green); margin-bottom: 1rem;">
+                                <i class="fas fa-sync me-2"></i>loop()
+                            </h4>
+                            <p style="color: #A8DADC; font-size: 1.3rem;">
+                                Cette fonction s'exécute <strong>en boucle infinie</strong> après setup(). <br> 
+                                C'est ici que se trouve la logique principale de votre programme.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-custom">
+                <h3 style="color: var(--neon-cyan); margin-bottom: 2rem;">
+                    <i class="fas fa-code me-2"></i>Code complet : Clignotement LED
+                </h3>
+                <p style="color: #A8DADC; margin-bottom: 2rem; font-size: 1.3rem;">
+                    Voici le programme complet pour faire clignoter notre LED connectée à la broche 13. <br>
+                    Chaque ligne est abondamment commentée pour une compréhension totale :
+                </p>
+
+<pre><span class="comment">/*
+ * ====================================================
+ *  PROJET : Clignotement LED - Arduino Uno R3
+ * ====================================================
+ *  Description : Ce programme fait clignoter une LED
+ *                connectée à la broche numérique 13
+ *                avec un intervalle d'une seconde.
+ * 
+ *  Auteur      : Formation REMN - MODE 83
+ *  Date        : Janvier 2026
+ *  Matériel    : - Arduino Uno R3
+ *                - LED rouge 5mm
+ *                - Résistance 220Ω
+ *                - Fils de connexion
+ * ====================================================
+ */</span>
+
+<span class="comment">// ========== DÉCLARATION DES CONSTANTES ==========</span>
+
+<span class="comment">/*
+ * Définition de la broche utilisée pour la LED
+ * 
+ * La broche 13 est choisie car :
+ * - Elle possède déjà une LED intégrée sur l'Arduino (pratique pour tester)
+ * - C'est une broche numérique standard
+ * - Pas de conflit avec d'autres fonctionnalités
+ * 
+ * const int : déclare une constante entière (valeur non modifiable)
+ */</span>
+<span class="keyword">const int</span> <span class="function">LED_PIN</span> = <span class="number">13</span>;
+
+<span class="comment">/*
+ * Durée d'allumage/extinction en millisecondes
+ * 
+ * 1000 millisecondes = 1 seconde
+ * Vous pouvez modifier cette valeur pour changer la vitesse de clignotement :
+ * - 500 ms = clignotement rapide
+ * - 2000 ms = clignotement lent
+ */</span>
+<span class="keyword">const int</span> <span class="function">DELAY_TIME</span> = <span class="number">1000</span>;
+
+<span class="comment">// ========== FONCTION SETUP ==========</span>
+
+<span class="comment">/*
+ * Fonction setup()
+ * 
+ * Cette fonction s'exécute UNE SEULE FOIS au démarrage
+ * ou après un reset de l'Arduino.
+ * 
+ * Elle sert à :
+ * - Initialiser les broches (INPUT ou OUTPUT)
+ * - Configurer la communication série
+ * - Définir les paramètres initiaux
+ */</span>
+<span class="keyword">void</span> <span class="function">setup</span>() {
+  <span class="comment">/*
+   * pinMode() : Configure une broche en entrée (INPUT) ou sortie (OUTPUT)
+   * 
+   * Syntaxe : pinMode(numéro_broche, mode)
+   * 
+   * - LED_PIN : la broche 13 que nous avons définie
+   * - OUTPUT : la broche sera utilisée pour ENVOYER du courant
+   * 
+   * Si nous lisions un capteur, nous utiliserions INPUT
+   */</span>
+  <span class="keyword">pinMode</span>(<span class="function">LED_PIN</span>, <span class="keyword">OUTPUT</span>);
+  
+  <span class="comment">/*
+   * Serial.begin() : Initialise la communication série
+   * 
+   * 9600 : vitesse de communication en bauds (bits par seconde)
+   * Permet de déboguer le programme via le Moniteur Série
+   * 
+   * Cette ligne est optionnelle pour notre projet mais très utile
+   * pour le débogage et l'apprentissage
+   */</span>
+  <span class="keyword">Serial</span>.<span class="function">begin</span>(<span class="number">9600</span>);
+  
+  <span class="comment">// Message de confirmation dans le Moniteur Série</span>
+  <span class="keyword">Serial</span>.<span class="function">println</span>(<span class="string">"==================================="</span>);
+  <span class="keyword">Serial</span>.<span class="function">println</span>(<span class="string">"  Programme de Clignotement LED    "</span>);
+  <span class="keyword">Serial</span>.<span class="function">println</span>(<span class="string">"==================================="</span>);
+  <span class="keyword">Serial</span>.<span class="function">println</span>(<span class="string">"Initialisation terminée !"</span>);
+  <span class="keyword">Serial</span>.<span class="function">println</span>(<span class="string">""</span>);
+}
+
+<span class="comment">// ========== FONCTION LOOP ==========</span>
+
+<span class="comment">/*
+ * Fonction loop()
+ * 
+ * Cette fonction s'exécute EN BOUCLE INFINIE après setup()
+ * Le cycle se répète : setup() → loop() → loop() → loop() ...
+ * 
+ * C'est ici que se trouve la logique principale du programme
+ */</span>
+<span class="keyword">void</span> <span class="function">loop</span>() {
+  
+  <span class="comment">// ========== PHASE 1 : ALLUMER LA LED ==========</span>
+  
+  <span class="comment">/*
+   * digitalWrite() : Envoie un signal numérique sur une broche
+   * 
+   * Syntaxe : digitalWrite(numéro_broche, état)
+   * 
+   * - LED_PIN : la broche 13
+   * - HIGH : niveau logique HAUT (5 Volts sur Arduino Uno)
+   * 
+   * Autres valeurs possibles :
+   * - LOW : niveau logique BAS (0 Volt)
+   * 
+   * HIGH allume la LED, LOW l'éteint
+   */</span>
+  <span class="keyword">digitalWrite</span>(<span class="function">LED_PIN</span>, <span class="keyword">HIGH</span>);
+  
+  <span class="comment">// Message dans le Moniteur Série pour suivre l'état</span>
+  <span class="keyword">Serial</span>.<span class="function">println</span>(<span class="string">"💡 LED ALLUMÉE"</span>);
+  
+  <span class="comment">/*
+   * delay() : Met le programme en pause
+   * 
+   * Syntaxe : delay(durée_en_millisecondes)
+   * 
+   * - DELAY_TIME : 1000 ms = 1 seconde
+   * 
+   * Pendant ce temps :
+   * - La LED reste allumée
+   * - L'Arduino ne fait rien d'autre
+   * - Le programme attend avant de continuer
+   * 
+   * Note : delay() bloque l'exécution. Pour des programmes
+   *        plus complexes, on utiliserait millis()
+   */</span>
+  <span class="keyword">delay</span>(<span class="function">DELAY_TIME</span>);
+  
+  <span class="comment">// ========== PHASE 2 : ÉTEINDRE LA LED ==========</span>
+  
+  <span class="comment">/*
+   * digitalWrite() avec LOW
+   * 
+   * Envoie 0 Volt sur la broche 13
+   * La LED s'éteint car plus de courant ne circule
+   */</span>
+  <span class="keyword">digitalWrite</span>(<span class="function">LED_PIN</span>, <span class="keyword">LOW</span>);
+  
+  <span class="comment">// Message dans le Moniteur Série</span>
+  <span class="keyword">Serial</span>.<span class="function">println</span>(<span class="string">"⚫ LED ÉTEINTE"</span>);
+  <span class="keyword">Serial</span>.<span class="function">println</span>(<span class="string">"---"</span>);
+  
+  <span class="comment">/*
+   * Nouvelle pause d'une seconde
+   * 
+   * La LED reste éteinte pendant ce temps
+   * Puis la boucle recommence automatiquement
+   */</span>
+  <span class="keyword">delay</span>(<span class="function">DELAY_TIME</span>);
+  
+  <span class="comment">/*
+   * FIN DE LA BOUCLE
+   * 
+   * Le programme revient automatiquement au début de loop()
+   * Cycle infini : LED ON → Pause → LED OFF → Pause → LED ON ...
+   */</span>
+}
+
+<span class="comment">/*
+ * ====================================================
+ *  EXERCICES POUR ALLER PLUS LOIN
+ * ====================================================
+ * Voici quelques idées pour modifier et enrichir ce programme :
+ * 1. Modifier DELAY_TIME pour changer la vitesse
+ * 2. Créer un pattern : 2 clignotements rapides, 1 lent
+ * 3. Ajouter une deuxième LED sur une autre broche
+ * 4. Faire clignoter en alternance LED rouge 2 fois puis LED verte 2fois
+ * 5. Utiliser millis() au lieu de delay() (avancé)
+ * 
+ * ====================================================
+ */</span>
+</pre>
+            </div>
+
+            <div class="row g-4 mt-4">
+                <div class="col-md-6">
+                    <div class="info-box">
+                        <i class="fas fa-book" style="font-size: 1.5rem;"></i>
+                        <strong style="color: var(--neon-cyan); font-size: 1.5rem;">Fonctions Arduino essentielles :</strong><br><br>
+                        <p style="color: #A8DADC; font-size: 1.3rem;">
+                        <strong>pinMode(pin, mode)</strong> : Configure une broche (INPUT/OUTPUT)<br>
+                        <strong>digitalWrite(pin, value)</strong> : Écrit HIGH ou LOW sur une broche<br>
+                        <strong>digitalRead(pin)</strong> : Lit l'état d'une broche (HIGH/LOW)<br>
+                        <strong>delay(ms)</strong> : Pause en millisecondes<br>
+                        <strong>Serial.begin(baud)</strong> : Initialise la communication série<br>
+                        <strong>Serial.println(text)</strong> : Affiche du texte dans le moniteur série
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="success-box">
+                        <i class="fas fa-lightbulb" style="font-size: 1.5rem;"></i>
+                        <strong style="color: var(--success-green); font-size: 1.5rem;">Astuces de développement :</strong><br><br>
+                        <p style="color: #A8DADC; font-size: 1.3rem; padding: 20px;">
+                        • Utilisez des noms de variables descriptifs <br> (LED_PIN plutôt que x)<br>
+                        • Commentez votre code abondamment<br>
+                        • Utilisez const pour les valeurs qui ne changent pas<br>
+                        • Indentez correctement pour la lisibilité<br>
+                        • Testez sur Tinkercad avant le montage réel<br>
+                        • Le Moniteur Série est votre meilleur ami pour déboguer
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LED Simulator -->
+            <div class="led-simulator mt-5">
+                <h3 style="color: var(--neon-cyan); margin-bottom: 2rem; font-size: 2.2rem;">
+                    <i class="fas fa-desktop me-2"></i>Simulateur de LED
+                </h3>
+                <p style="color: #A8DADC; margin-bottom: 2rem; font-size: 1.5rem;">
+                    Testez le comportement de votre LED avant de téléverser le code sur l'Arduino
+                </p>
+                
+                <div class="led-visual" id="ledVisual"></div>
+                
+                <div style="margin-top: 2rem;">
+                    <p style="color: #A8DADC; margin-bottom: 1rem; font-size: 1.3rem;">
+                        État actuel : <strong id="ledState" style="color: var(--neon-cyan);">ÉTEINTE</strong>
+                    </p>
+                    <button class="btn-simulate" id="startSimulation" style="font-size: 1.3rem;">
+                        <i class="fas fa-play me-2"></i>Démarrer la Simulation
+                    </button>
+                    <button class="btn-simulate" id="stopSimulation" style="background: linear-gradient(135deg, var(--neon-pink) 0%, var(--accent-orange) 100%); display: none; font-size: 1.3rem;">
+                        <i class="fas fa-stop me-2"></i>Arrêter
+                    </button>
+                </div>
+            </div>
+
+            <div class="card-custom mt-5">
+                <h3 style="color: var(--neon-cyan); margin-bottom: 2rem; font-size: 1.9rem;">
+                    <i class="fas fa-upload me-2"></i>Téléversement du code
+                </h3>
+
+                <div class="row g-4">
+                    <div class="col-md-12">
+                        <div style="background: rgba(0, 18, 25, 0.6); padding: 25px; border-radius: 10px; border-left: 4px solid var(--arduino-cyan);">
+                            <h4 style="color: var(--arduino-cyan); margin-bottom: 1.5rem;">
+                                <span style="background: var(--arduino-cyan); color: white; padding: 5px 15px; border-radius: 50%; margin-right: 10px;">1</span>
+                                Installer l'IDE Arduino
+                            </h4>
+                            <p style="color: #A8DADC; margin-bottom: 1rem; font-size: 1.3rem;">
+                                Téléchargez et installez l'Arduino IDE depuis <a href="https://www.arduino.cc/en/software" target="_blank" style="color: var(--neon-cyan);">www.arduino.cc/en/software</a>
+                            </p>
+                            <p style="color: #A8DADC; font-size: 1.3rem;">
+                                L'IDE (Integrated Development Environment) est l'environnement où vous écrivez, 
+                                compilez et téléversez vos programmes vers l'Arduino.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div style="background: rgba(0, 18, 25, 0.6); padding: 25px; border-radius: 10px; border-left: 4px solid var(--success-green); height: 100%;">
+                            <h4 style="color: var(--success-green); margin-bottom: 1.5rem;">
+                                <span style="background: var(--success-green); color: white; padding: 5px 15px; border-radius: 50%; margin-right: 10px;">2</span>
+                                Connecter l'Arduino
+                            </h4>
+                            <p style="color: #A8DADC; font-size: 1.3rem;">
+                                Branchez votre Arduino Uno R3 à votre ordinateur via le câble USB. <br> 
+                                Windows installera automatiquement les pilotes nécessaires.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div style="background: rgba(0, 18, 25, 0.6); padding: 25px; border-radius: 10px; border-left: 4px solid var(--success-green); height: 100%;">
+                            <h4 style="color: var(--success-green); margin-bottom: 1.5rem;">
+                                <span style="background: var(--success-green); color: white; padding: 5px 15px; border-radius: 50%; margin-right: 10px;">3</span>
+                                Configurer l'IDE
+                            </h4>
+                            <p style="color: #A8DADC; margin-bottom: 0.5rem; font-size: 1.3rem;">
+                                Dans l'IDE Arduino :
+                            </p>
+                            <ul style="color: #A8DADC; font-size: 1.3rem;">
+                                <li>Outils → Type de carte → Arduino Uno</li>
+                                <li>Outils → Port → COM X (Arduino Uno)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div style="background: rgba(0, 18, 25, 0.6); padding: 25px; border-radius: 10px; border-left: 4px solid var(--accent-orange); height: 100%;">
+                            <h4 style="color: var(--accent-orange); margin-bottom: 1.5rem;">
+                                <span style="background: var(--accent-orange); color: white; padding: 5px 15px; border-radius: 50%; margin-right: 10px;">4</span>
+                                Copier le code
+                            </h4>
+                            <p style="color: #A8DADC; font-size: 1.3rem;">
+                                Copiez le code complet ci-dessus et collez-le dans l'IDE Arduino. <br> 
+                                Cliquez sur "Vérifier" (✓) pour compiler le code.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div style="background: rgba(0, 18, 25, 0.6); padding: 25px; border-radius: 10px; border-left: 4px solid var(--accent-orange); height: 100%;">
+                            <h4 style="color: var(--accent-orange); margin-bottom: 1.5rem;">
+                                <span style="background: var(--accent-orange); color: white; padding: 5px 15px; border-radius: 50%; margin-right: 10px;">5</span>
+                                Téléverser
+                            </h4>
+                            <p style="color: #A8DADC; font-size: 1.3rem;">
+                                Cliquez sur "Téléverser" (→) pour envoyer le code vers l'Arduino. 
+                                Patientez quelques secondes. Votre LED devrait commencer à clignoter !
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="warning-box mt-4">
+                <i class="fas fa-bug" style="font-size: 1.5rem;"></i>
+                <strong style="color: var(--accent-orange); font-size: 1.5rem;">Dépannage :</strong><br>
+                <p style="font-size: 1.3rem;">Si vous rencontrez des problèmes, voici quelques solutions courantes :</p>
+                <p style="font-size: 1.3rem; padding: 20px;">
+                • <strong>La LED ne clignote pas</strong> → Vérifiez les connexions et la polarité de la LED<br>
+                • <strong>Erreur de compilation</strong> → Vérifiez que vous avez copié tout le code sans erreur<br>
+                • <strong>Port COM introuvable</strong> → Réinstallez les pilotes Arduino ou essayez un autre câble USB<br>
+                • <strong>"avrdude: stk500_recv(): programmer is not responding"</strong> → Changez de port USB ou redémarrez l'IDE
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Communauté Section -->
+    <section id="communaute" class="fade-in-section">
+        <div class="container">
+            <h2 class="section-title">La communauté Arduino</h2>
+            <p class="section-subtitle">Rejoignez des millions de makers à travers le monde</p>
+
+            <div class="row g-4 mb-5">
+                <div class="col-md-4">
+                    <div class="community-card">
+                        <div class="community-icon">
+                            <i class="fab fa-github"></i>
+                        </div>
+                        <h3 style="color: var(--neon-cyan); margin-bottom: 1rem;">GitHub & GitLab</h3>
+                        <p style="color: #A8DADC; font-size: 1.2rem;">
+                            Des milliers de projets open source, bibliothèques et tutoriels partagés par la communauté. <br> 
+                            Contribuez et apprenez des autres !
+                        </p>
+                        <a href="https://github.com/topics/arduino" target="_blank" style="color: var(--arduino-cyan); text-decoration: none; font-weight: 600; font-size: 1.2rem;">
+                            Explorer GitHub <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="community-card">
+                        <div class="community-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <h3 style="color: var(--neon-cyan); margin-bottom: 1rem;">Forum Arduino</h3>
+                        <p style="color: #A8DADC; font-size: 1.2rem;">
+                            Le forum officiel avec des millions de discussions. Posez vos questions, partagez vos projets 
+                            et obtenez de l'aide de la communauté.
+                        </p>
+                        <a href="https://forum.arduino.cc/" target="_blank" style="color: var(--arduino-cyan); text-decoration: none; font-weight: 600; font-size: 1.2rem;">
+                            Rejoindre le forum <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="community-card">
+                        <div class="community-icon">
+                            <i class="fab fa-youtube"></i>
+                        </div>
+                        <h3 style="color: var(--neon-cyan); margin-bottom: 1rem;">YouTube</h3>
+                        <p style="color: #A8DADC; font-size: 1.2rem;">
+                            Des milliers de tutoriels vidéo en français et en anglais. De débutant à expert, 
+                            apprenez en regardant et en pratiquant.
+                        </p>
+                        <a href="https://www.youtube.com/results?search_query=arduino+tutorial" target="_blank" style="color: var(--arduino-cyan); text-decoration: none; font-weight: 600; font-size: 1.2rem;">
+                            Voir les tutoriels <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="community-card">
+                        <div class="community-icon">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <h3 style="color: var(--neon-cyan); margin-bottom: 1rem;">Documentation</h3>
+                        <p style="color: #A8DADC; font-size: 1.2rem;">
+                            La documentation officielle complète : références des fonctions, tutoriels, 
+                            guides de démarrage et fiches techniques.
+                        </p>
+                        <a href="https://docs.arduino.cc/" target="_blank" style="color: var(--arduino-cyan); text-decoration: none; font-weight: 600; font-size: 1.2rem;">
+                            Lire la Doc <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="community-card">
+                        <div class="community-icon">
+                            <i class="fas fa-project-diagram"></i>
+                        </div>
+                        <h3 style="color: var(--neon-cyan); margin-bottom: 1rem;">Project Hub</h3>
+                        <p style="color: #A8DADC; font-size: 1.2rem;">
+                            Des milliers de projets créatifs avec instructions détaillées, code source 
+                            et listes de matériel. Inspirez-vous !
+                        </p>
+                        <a href="https://create.arduino.cc/projecthub" target="_blank" style="color: var(--arduino-cyan); text-decoration: none; font-weight: 600; font-size: 1.2rem;">
+                            Explorer les projets <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="community-card">
+                        <div class="community-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3
+                         style="color: var(--neon-cyan); margin-bottom: 1rem;">Communautés locales</h3>
+                        <p style="color: #A8DADC; font-size: 1.2rem;">
+                            FabLabs, Makerspaces, clubs Arduino près de chez vous. 
+                            Rencontrez d'autres passionnés et partagez vos créations.
+                        </p>
+                        <a href="https://www.fablabs.io/labs" target="_blank" style="color: var(--arduino-cyan); text-decoration: none; font-weight: 600; font-size: 1.2rem;">
+                            Trouver un fabLab <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-custom">
+                <h3 style="color: var(--neon-cyan); margin-bottom: 2rem; text-align: center;">
+                    <i class="fas fa-lightbulb me-2"></i>Bibliothèques Arduino populaires
+                </h3>
+                <p style="color: #A8DADC; text-align: center; margin-bottom: 3rem; font-size: 1.4rem;">
+                    Les bibliothèques étendent les fonctionnalités de base d'Arduino. Voici les plus utilisées :
+                </p>
+
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div style="background: rgba(0, 151, 157, 0.1); padding: 20px; border-radius: 10px; border-left: 4px solid var(--arduino-cyan);">
+                            <h4 style="color: var(--arduino-cyan); margin-bottom: 1rem;">
+                                <i class="fas fa-book me-2"></i>Servo.h
+                            </h4>
+                            <p style="color: #A8DADC; font-size: 1.2rem;">
+                                Contrôle des servomoteurs pour créer des robots, bras articulés, etc.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div style="background: rgba(0, 151, 157, 0.1); padding: 20px; border-radius: 10px; border-left: 4px solid var(--arduino-cyan);">
+                            <h4 style="color: var(--arduino-cyan); margin-bottom: 1rem;">
+                                <i class="fas fa-book me-2"></i>LiquidCrystal.h
+                            </h4>
+                            <p style="color: #A8DADC; font-size: 1.2rem;">
+                                Affichage sur écrans LCD pour montrer des informations textuelles.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div style="background: rgba(0, 151, 157, 0.1); padding: 20px; border-radius: 10px; border-left: 4px solid var(--success-green);">
+                            <h4 style="color: var(--success-green); margin-bottom: 1rem;">
+                                <i class="fas fa-book me-2"></i>DHT.h
+                            </h4>
+                            <p style="color: #A8DADC; font-size: 1.2rem;">
+                                Lecture de capteurs de température et d'humidité DHT11/DHT22.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div style="background: rgba(0, 151, 157, 0.1); padding: 20px; border-radius: 10px; border-left: 4px solid var(--success-green);">
+                            <h4 style="color: var(--success-green); margin-bottom: 1rem;">
+                                <i class="fas fa-book me-2"></i>Adafruit_NeoPixel.h
+                            </h4>
+                            <p style="color: #A8DADC; font-size: 1.2rem;">
+                                Contrôle de rubans de LEDs RGB addressables (WS2812B).
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="success-box mt-5">
+                <i class="fas fa-hands-helping" style="font-size: 1.3rem;"></i>
+                <strong style="color: var(--success-green); font-size: 1.3rem;">L'esprit Open Source :</strong><br>
+                <p style="font-size: 1.3rem; padding: 20px;">
+                Arduino prospère grâce à sa philosophie open source. <br> Cela signifie que tout est partagé : <br> 
+                les schémas électroniques, le code source de l'IDE, les designs des cartes, et même le bootloader. <br>
+                Cette ouverture a permis la création d'une communauté mondiale incroyablement active et généreuse. <br> 
+                N'hésitez pas à partager vos projets et à aider les autres makers !
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Next Project Teaser -->
+    <section class="fade-in-section">
+        <div class="container">
+            <div class="next-project-card">
+                <h2>
+                    <i class="fas fa-traffic-light me-3"></i>
+                    Prochaine mission : Feu tricolore
+                </h2>
+                <p style="font-size: 1.3rem;">
+                    Vous avez maîtrisé le clignotement d'une LED ? Excellent ! <br> Il est maintenant temps de passer 
+                    au niveau supérieur en créant un système de feu tricolore de circulation routière fonctionnel.
+                </p>
+
+                <div class="traffic-light-preview">
+                    <div class="traffic-light">
+                        <div class="light red"></div>
+                        <div class="light yellow"></div>
+                        <div class="light green"></div>
+                    </div>
+                </div>
+
+                <div style="margin: 30px 0;">
+                    <h3 style="color: white; margin-bottom: 1.5rem;">Ce que vous apprendrez :</h3>
+                    <div class="row g-3" style="text-align: left;">
+                        <div class="col-md-6">
+                            <div style="background: rgba(255, 255, 255, 0.1); padding: 15px; border-radius: 10px; font-size: 1.3rem;">
+                                <i class="fas fa-check-circle" style="color: var(--success-green); margin-right: 10px; font-size: 1.3rem;"></i>
+                                Gérer plusieurs LEDs simultanément
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div style="background: rgba(255, 255, 255, 0.1); padding: 15px; border-radius: 10px; font-size: 1.3rem;">
+                                <i class="fas fa-check-circle" style="color: var(--success-green); margin-right: 10px; font-size: 1.3rem;"></i>
+                                Créer des séquences temporisées
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div style="background: rgba(255, 255, 255, 0.1); padding: 15px; border-radius: 10px; font-size: 1.3rem;">
+                                <i class="fas fa-check-circle" style="color: var(--success-green); margin-right: 10px; font-size: 1.3rem;"></i>
+                                Utiliser des machines à états
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div style="background: rgba(255, 255, 255, 0.1); padding: 15px; border-radius: 10px; font-size: 1.3rem;">
+                                <i class="fas fa-check-circle" style="color: var(--success-green); margin-right: 10px; font-size: 1.3rem;"></i>
+                                Optimiser votre code avec des fonctions
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <p style="margin-top: 2rem; font-size: 1.3rem;">
+                    Ce projet vous permettra de consolider vos acquis tout en découvrant des concepts 
+                    plus avancés de programmation. <br> Vous serez alors prêt à créer des projets encore plus complexes !
+                </p>
+
+                <div style="margin-top: 2rem;">
+                    <button class="btn-hero" style="background: white; color: var(--arduino-cyan);">
+                        <i class="fas fa-rocket me-2"></i>Je suis prêt pour le feu tricolore !
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer role="contentinfo">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="footer-logo">
+                        <i class="fas fa-microchip me-2"></i>ARDUINO
+                    </div>
+                    <p style="color: #A8DADC; margin-top: 1rem; line-height: 1.8; font-size: 1.3rem;">
+                        Plateforme open-source de prototypage électronique basée sur du matériel 
+                        et des logiciels faciles à utiliser.
+                    </p>
+                </div>
+
+                <div class="col-md-4">
+                    <h4 style="color: var(--neon-cyan); margin-bottom: 1.5rem;">Ressources utiles</h4>
+                    <ul style="list-style: none; padding: 0; color: #A8DADC;">
+                        <li style="margin-bottom: 0.8rem;">
+                            <a href="https://www.arduino.cc/" target="_blank" style="color: #A8DADC; text-decoration: none;">
+                                <i class="fas fa-link me-2" style="color: var(--arduino-cyan);"></i>Site Officiel Arduino
+                            </a>
+                        </li>
+                        <li style="margin-bottom: 0.8rem;">
+                            <a href="https://www.tinkercad.com/" target="_blank" style="color: #A8DADC; text-decoration: none;">
+                                <i class="fas fa-link me-2" style="color: var(--arduino-cyan);"></i>Tinkercad Circuits
+                            </a>
+                        </li>
+                        <li style="margin-bottom: 0.8rem;">
+                            <a href="https://docs.arduino.cc/" target="_blank" style="color: #A8DADC; text-decoration: none;">
+                                <i class="fas fa-link me-2" style="color: var(--arduino-cyan);"></i>Documentation
+                            </a>
+                        </li>
+                        <li style="margin-bottom: 0.8rem;">
+                            <a href="https://forum.arduino.cc/" target="_blank" style="color: #A8DADC; text-decoration: none;">
+                                <i class="fas fa-link me-2" style="color: var(--arduino-cyan);"></i>Forum Communauté
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="col-md-4">
+                    <h4 style="color: var(--neon-cyan); margin-bottom: 1.5rem;">Formation REMN</h4>
+                    <p style="color: #A8DADC; line-height: 1.8;">
+                        <strong>MODE 83</strong><br>
+                        Centre de formation digitale<br>
+                        Draguignan, France<br>
+                        Depuis 1996
+                    </p>
+                    <div style="margin-top: 1.5rem;">
+                        <a href="https://www.facebook.com/" target="_blank" style="color: var(--arduino-cyan); font-size: 1.5rem; margin-right: 15px; text-decoration: none;" aria-label="lien réseau social Facebook" title="Facebook">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="https://x.com/home" target="_blank" style="color: var(--arduino-cyan); font-size: 1.5rem; margin-right: 15px; text-decoration: none;" aria-label="lien réseau social Twitter" title="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/" target="_blank" style="color: var(--arduino-cyan); font-size: 1.5rem; margin-right: 15px; text-decoration: none;" aria-label="lien réseau social LinkedIn" title="LinkedIn">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="https://github.com/" target="_blank" style="color: var(--arduino-cyan); font-size: 1.5rem; text-decoration: none;" aria-label="lien réseau social GitHub" title="GitHub">
+                            <i class="fab fa-github"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <hr style="border-color: rgba(0, 151, 157, 0.3); margin: 3rem 0 2rem;">
+
+            <div style="text-align: center; color: #6C8893;">
+                <p style="margin-bottom: 0.5rem;">
+                    <i class="fas fa-heart" style="color: var(--neon-pink);"></i> 
+                    Créé avec passion pour les stagiaires Médiateurs Numériques
+                </p>
+                <p style="font-size: 0.9rem;">
+                    © 2026 MODE 83 - Formation Médiateur Numérique
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bouton Retour Haut de Page Premium -->
+    <button id="backToTop" class="back-to-top-btn" aria-label="Retour en haut">
+      <div class="elevator-cabin">
+        <i class="fas fa-rocket"></i>
+        <div class="elevator-doors">
+            <div class="door door-left"></div>
+            <div class="door door-right"></div>
+        </div>
+      </div>
+      <span class="tooltip-text">Décollage !</span>
+    </button>
+
+    <!-- Bootstrap 5.3.0 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="js/script.js"></script>
+
+    <script>
+        
+    </script>
+</body>
+</html>
